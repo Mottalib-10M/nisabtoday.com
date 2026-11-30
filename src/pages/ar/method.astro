@@ -14,8 +14,8 @@ const ex = h.zakat({ cur: 'SAR', cash: 40000, goldG: 20, goldK: 21, debts: 4000,
 const nCur = Object.keys(h.MARKET.fx).length;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'طريقة الحساب', description, path, lang }), breadcrumbSchema([{ name: 'الرئيسية', path: route('home', lang) }, { name: 'طريقة الحساب', path }])]} breadcrumbs={[{ label: 'طريقة الحساب' }]}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">كيف تعمل الحاسبات</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>كيف تعمل الحاسبات</h1>
     <p>تعمل كل حاسبات الموقع في متصفحك على محركات واحدة وبضعة ملفات بيانات: سعر الذهب والفضة لليوم، وأسعار الصرف، وأحكام عام {P.year} بمصادرها، ومبالغ زكاة الفطر والفدية والكفارة المعلنة لرمضان 1447. قُرئت الأحكام في {h.day(P.retrieved_at)}، وأسعار المعادن المعتمدة هي أسعار {h.priceDay}.</p>
     <h2>1. الأسعار وأسعار الصرف</h2>
     <p>يقرأ برنامج مرة في اليوم السعر الفوري للذهب والفضة بالدولار للأوقية من <Fragment set:html={h.src('gold-api')} />، وتسمح شروطه بالاستعمال التجاري، وأسعار اليورو المرجعية من <Fragment set:html={h.src('ecb', 'البنك المركزي الأوروبي')} />، وللعملات التي لا ينشرها الأخير الأسعار المفتوحة من <Fragment set:html={h.src('erapi')} />. الأوقية 31.1034768 غرامًا. ويرفض البرنامج الكتابة إن خرج سعر عن حدود معقولة أو تحرك بأكثر من الربع في يوم، فلا يصل خطأ إلى الموقع. وأسعار الصرف للتحويل وحده ولا تُنشر جدولًا. والسعر الفوري سعر المعدن الخالص: الصائغ يشتري بأقل منه ويبيع بأكثر. العملات المتاحة {nCur}.</p>

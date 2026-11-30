@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'ar';
 ---
 <PageLayout title={`الإشعار القانوني لموقع ${SITE_NAMES[lang]}: الناشر والاستضافة`} description="من ينشر حاسبة الزكاة والمواريث ومن يستضيفها، وأن الموقع ليس جهة دينية ولا هيئة زكاة ولا جمعية، وحدود المسؤولية، وشروط تضمين الحاسبة في موقع آخر." lang={lang} noindex={true} breadcrumbs={[{ label: 'الإشعار القانوني' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">الإشعار القانوني وشروط الاستخدام</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>الإشعار القانوني وشروط الاستخدام</h1>
     <p>بيانات الناشر لموقع {SITE_URL}، المقدمة وفق المادة 6-III-1 من القانون الفرنسي رقم 2004-575 المؤرخ 21 يونيو 2004، لأن الناشر مقيم في فرنسا.</p>
     <h2>الناشر</h2>
     <LegalIdentity lang={lang} />

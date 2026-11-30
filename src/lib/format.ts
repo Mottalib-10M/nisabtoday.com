@@ -23,7 +23,7 @@ export function formatDecimal(value: number, max = 2, lang: Lang = 'en'): string
   return nf({ maximumFractionDigits: max }, lang).format(value);
 }
 export function formatPercent(value: number, decimals = 1, lang: Lang = 'en'): string {
-  return clean(nf({ style: 'percent', minimumFractionDigits: decimals, maximumFractionDigits: decimals }, lang).format(value)).replace(/(\d)\s?%/, '$1 %');
+  return clean(nf({ style: 'percent', minimumFractionDigits: decimals, maximumFractionDigits: decimals }, lang).format(value)).replace(/(\d)\s?%/, lang === 'en' ? '$1%' : '$1 %'); // « 2.5% » en anglais : format de la langue de la page
 }
 /** Chiffres arabes (٠١٢…, ۰۱۲…) et séparateurs arabes ramenés aux chiffres latins avant lecture. */
 export function latinDigits(input: string): string {

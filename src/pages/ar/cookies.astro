@@ -7,8 +7,8 @@ const title = `ملفات تعريف الارتباط (cookies) في ${SITE_NAME
 const description = GA4_ID ? 'ملفات تعريف الارتباط (cookies) لقياس الزيارات بأداة Google Analytics وحدها: أسماؤها والغرض منها ومدتها التي لا تتجاوز 13 شهراً وطريقة الاعتراض عليها.' : 'لا يضع الموقع أي ملف تعريف ارتباط (cookies): ما تدخله في الحاسبات يبقى في متصفحك، ولا يحفظ في جهازك شيء بعد إغلاق الصفحة.';
 ---
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'ملفات تعريف الارتباط' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">ملفات تعريف الارتباط (cookies)</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>ملفات تعريف الارتباط (cookies)</h1>
     {GA4_ID ? (<>
     <p>يضع الموقع ملفات تعريف ارتباط لقياس الزيارات بأداة Google Analytics وحدها، دون ملفات إعلانية أو ملفات شبكات اجتماعية. التفاصيل في <a href={route('privacy', lang)}>سياسة الخصوصية</a>.</p>
     <table><thead><tr><th>الاسم</th><th>المزود</th><th>الغرض</th><th>المدة</th></tr></thead><tbody>

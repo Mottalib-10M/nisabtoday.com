@@ -12,8 +12,8 @@ const title = 'ناشر حاسبة الزكاة 2026: من يقف وراء هذ�
 const description = 'تنشر حاسبة الزكاة شركة Radif Partners المستقلة ومقرها فرنسا. ليست جمعية ولا جهة دينية: لا تبرع ولا حساب ولا بريد، والمصادر مذكورة في كل صفحة من صفحات الموقع.';
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'الرئيسية', path: route('home', lang) }, { name: 'من نحن', path }])]} breadcrumbs={[{ label: 'من نحن' }]}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">من نحن</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>من نحن</h1>
     <p>{AUTHOR_DESC.ar}</p>
     <h2>لماذا هذا الموقع</h2>
     <p>أكثر حاسبات الزكاة ظهورًا في محركات البحث تديرها جمعيات خيرية. هي نافعة، لكن كلًا منها يعمل بعملة واحدة، وكثيرًا ما يثبّت النصاب مرة في السنة، وينتهي بزر للتبرع عبر تلك الجمعية. أما سؤال الناس فأبسط: كم عليّ اليوم، بعملتي، عن مالي، وما الذي يتغير إن أخذت بمذهب دون آخر؟ هذا الموقع يجيب عن هذا السؤال ويقف عنده.</p>

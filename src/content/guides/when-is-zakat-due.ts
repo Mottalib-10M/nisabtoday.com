@@ -50,7 +50,7 @@ ${h.mini('hawl', { t: 'Last year’s zakat day to this year’s', p: ['d', 'm', 
 </ul>
 
 <h2>If you count on the Gregorian calendar</h2>
-<p>Companies, and households who tie zakat to the tax year, can use a solar year provided they adjust the rate. Saudi Arabia’s ${h.src('zatca-reg', 'zakat regulations')} divide 2.5 % by the days of the Hijri year and multiply by the days of the fiscal year, giving ${h.pct(h.P.rate.solar, 3)} for 365 days. On savings of ${h.money(26000, c)} in Singapore that is ${h.money(solar.zakat, c)} a year instead of ${h.money(lunar.zakat, c)}, the extra covering the days a lunar count would have reached sooner.</p>
+<p>Companies, and households who tie zakat to the tax year, can use a solar year provided they adjust the rate. Saudi Arabia’s ${h.src('zatca-reg', 'zakat regulations')} divide 2.5% by the days of the Hijri year and multiply by the days of the fiscal year, giving ${h.pct(h.P.rate.solar, 3)} for 365 days. On savings of ${h.money(26000, c)} in Singapore that is ${h.money(solar.zakat, c)} a year instead of ${h.money(lunar.zakat, c)}, the extra covering the days a lunar count would have reached sooner.</p>
 <p>In Pakistan the state sets the date for some accounts: banks deduct zakat on 1 Ramadan from savings accounts above the notified nisab, as the ${h.src('pk-faq', 'Punjab Zakat and Ushr Department')} explains. Holders who pay that way have their bank zakat date fixed for them; their other wealth still follows their own hawl.</p>
 `;
     },

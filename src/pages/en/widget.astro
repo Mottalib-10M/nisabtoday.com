@@ -8,7 +8,7 @@ const code = `<iframe src="${SITE_URL}/embed/zakat/" title="Zakat calculator wit
 const codeAr = `<iframe src="${SITE_URL}/embed/zakat-ar/" title="حاسبة الزكاة بنصاب اليوم" width="100%" height="1100" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="Embed the zakat calculator with today’s nisab on your site" description="Mosques, Islamic schools and community sites can embed the zakat calculator, in English or Arabic, with one line. The nisab follows the price of gold and silver each day; no cookie set." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Embed the calculator', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Embed the calculator' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau" class="mb-6">
     <h1 class="font-serif text-3xl font-bold text-navy-900 md:text-4xl">Embed the zakat calculator on your site</h1>
     <p class="mt-3 text-lg text-navy-700">One line of code. The nisab inside the frame follows the price of gold and silver of the day.</p>
   </header>

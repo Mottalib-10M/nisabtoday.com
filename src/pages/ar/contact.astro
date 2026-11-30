@@ -9,8 +9,8 @@ const path = route('contact', lang);
 const description = 'راسل ناشر حاسبة الزكاة بشأن نصاب أو حكم أو مبلغ معلن أو مصدر. بالبريد الإلكتروني فقط، بلا فتوى في حالتك الخاصة وبلا أي طلب تبرع أو جمع مال.';
 ---
 <PageLayout title="اتصل بحاسبة الزكاة: تصحيح حكم أو مبلغ أو مصدر منشور" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'اتصل بنا', description, path, lang })]} breadcrumbs={[{ label: 'اتصل بنا' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">اتصل بنا</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>اتصل بنا</h1>
     <p>بالبريد الإلكتروني: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. لا نموذج ولا نشرة بريدية: الموقع لا يجمع زكاة ولا يبيع شيئًا، فلا سبب لحفظ العناوين.</p>
     <h2>رسائل تفيدنا</h2>
     <ul>

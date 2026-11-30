@@ -12,12 +12,12 @@ const title = 'Nisab Today Publisher 2026: Who Runs This Zakat Site';
 const description = 'Nisab Today is published by Radif Partners, an independent company in France. Not a charity or religious authority: no donation, no account, sources cited.';
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">About this site</h1></header>
   <article class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>About this site</h1>
     <p>{AUTHOR_DESC.en}</p>
     <h2>Why it exists</h2>
     <p>The zakat calculators that rank first in search engines are almost all run by charities. They are useful, but each works in one currency, often sets the nisab once a year, and ends with a button to give through that charity. The question people bring is simpler: how much do I owe today, in my currency, on what I own, and what changes if I follow one school or another? This site answers that question and stops there.</p>
-    <p>It does better than the first Google result because nzf.org.uk calculates in pounds only and serves the collection of its charity, while this calculator gives the nisab of the day in {Object.keys(h.MARKET.fx).length} currencies from the price of gold and silver, shows both amounts where the schools of law differ (worn jewellery, locked pensions), gives each kind of wealth its own page with its own calculator, and asks for neither a donation nor your details.</p>
+    <p>The best-known calculator, nzf.org.uk, calculates in pounds only and serves the collection of its charity, while this calculator gives the nisab of the day in {Object.keys(h.MARKET.fx).length} currencies from the price of gold and silver, shows both amounts where the schools of law differ (worn jewellery, locked pensions), gives each kind of wealth its own page with its own calculator, and asks for neither a donation nor your details.</p>
     <h2>Who publishes it</h2>
     <p>The site is published by {AUTHOR_NAME}, a company based in France that builds calculators on published rules. It is not a religious authority, a fatwa council, a zakat body or a charity. It collects no money, does not recommend where to pay and has no partner to send you to. No scholar signs the pages, because the site gives no fatwa: it applies rules that councils and official bodies have published, and names them.</p>
     <LegalIdentity lang={lang} />

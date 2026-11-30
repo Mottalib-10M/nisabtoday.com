@@ -8,8 +8,8 @@ const title = `سياسة الخصوصية في ${SITE_NAMES[lang]}: ما يبق
 const description = GA4_ID ? 'ما تدخله في الحاسبات يبقى في متصفحك؛ قياس عدد الزيارات بأداة Google Analytics دون إعلانات؛ سجلات الاستضافة؛ حقوقك والجهة الرقابية المختصة.' : 'ما تدخله في الحاسبات يبقى في متصفحك، ولا ملفات تعريف ارتباط، وسجلات الاستضافة وحدها: البيانات التي يعالجها الموقع وحقوقك والجهة الرقابية.';
 ---
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'الخصوصية' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">سياسة الخصوصية</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>سياسة الخصوصية</h1>
     <p>تشرح هذه الصفحة كيف تعالج البيانات عند استخدام {SITE_URL}. الناشر مقيم في فرنسا، فتسري على المعالجة اللائحة الأوروبية لحماية البيانات (RGPD)، ونذكر حقوقك بموجبها أدناه.</p>
     <h2>1. المسؤول عن المعالجة</h2>
     <LegalIdentity lang={lang} />

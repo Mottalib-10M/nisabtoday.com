@@ -31,10 +31,12 @@ const dates: Array<[string, string]> = [
 const head = ar ? ['العملة', 'نصاب الفضة', 'نصاب الذهب', 'غرام الذهب 24'] : ['Currency', 'Silver nisab', 'Gold nisab', 'Gold, 1 g (24 ct)'];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources}>
+  <Fragment slot="bandeau">
   <header class="mb-4">
     <h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
   </header>
+  </Fragment>
   <div data-outil data-chrome><Tool kind="zakat" idPrefix="home" lang={lang} /></div>
   <p class="mt-3 text-sm text-navy-600">{x.trust} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('about', lang)} class="underline">{label('about', lang)}</a></p>
 

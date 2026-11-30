@@ -41,16 +41,19 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't', lang =
   const field = (i: Input) => {
     if (i.showIf && String(v[i.showIf.id]) !== i.showIf.is) return null;
     const id = `${idPrefix}-${i.id}`;
-    const cls = i.wide ? 'sm:col-span-2' : '';
+    const cls = i.wide ? `sm:col-span-2${court ? ' lg:col-span-1' : ''}` : '';
     if (i.kind === 'choice') return <div key={i.id} className={`grid grid-rows-subgrid row-span-3 ${cls}`}><Choice id={id} label={i.label} value={String(v[i.id])} options={i.options} onChange={set(i.id)} /></div>;
     if (i.kind === 'select') return <SelectField key={i.id} id={id} label={i.label} value={String(v[i.id])} onChange={set(i.id)} options={i.options} help={i.help} className={cls} />;
     return <NumberField key={i.id} id={id} label={i.label} value={Number(v[i.id])} onChange={set(i.id)} unit={i.curUnit ? symbolOf(String(v.cur ?? ''), lang) : i.unit} max={i.curUnit ? amountMax(String(v.cur ?? ''), i.max ?? 1e12) : i.max} decimals={i.decimals} help={i.help} className={cls} lang={lang} />;
   };
   const main = spec.inputs.filter((i) => !i.adv), adv = spec.inputs.filter((i) => i.adv);
+  const court = main.filter((i) => !(i.showIf && String(v[i.showIf.id]) !== i.showIf.is)).length <= 2 && adv.length === 0;
   return (
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-        <form className="grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+      {/* Formulaire court (deux champs au plus) : champs l'un sous l'autre et résultat sur la moitié de la largeur au lieu de 22rem, sinon ses
+          lignes longues (arabe surtout) laissaient plus de 300 px de vide sous le formulaire (check-rendu, 2026-11-30). */}
+      <div className={`grid gap-5 ${court ? 'lg:grid-cols-2' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]'}`}>
+        <form className={`grid content-start grid-cols-1 gap-x-4 gap-y-3 ${court ? 'lg:grid-cols-1' : ''} sm:grid-cols-2`} onSubmit={(e) => e.preventDefault()}>
           {main.map(field)}
           {adv.length > 0 && (
             <details className="sm:col-span-2 rounded-lg border border-navy-200 px-3 py-2">

@@ -27,8 +27,10 @@ export default function MiniSim({ kind, href, arg, lang = 'en' }: Props) {
   return (
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5">
       <p className="text-base font-semibold text-navy-900">{a.t ?? out.label}</p>
-      <div className="mt-3 grid gap-5 sm:grid-cols-2">
-        <form data-simulateur-secondaire className="grid content-start gap-y-3" onSubmit={(e) => e.preventDefault()}>
+      {/* Un ou deux champs à côté d'un long résultat laissaient un grand vide sous le formulaire (check-rendu, 2026-11-30) :
+          champs côte à côte, résultat en dessous sur toute la largeur. */}
+      <div className={`mt-3 grid gap-5 ${shown.length <= 2 ? '' : 'sm:grid-cols-2'}`}>
+        <form data-simulateur-secondaire className={`grid content-start gap-y-3 ${shown.length <= 2 ? 'gap-x-5 sm:grid-cols-2' : ''}`} onSubmit={(e) => e.preventDefault()}>
           {shown.map((i) => (i.kind === 'choice' || i.kind === 'select')
             ? <SelectField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={String(v[i.id])} onChange={set(i.id)} options={i.options} />
             : <NumberField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={Number(v[i.id])} onChange={set(i.id)} unit={i.curUnit ? symbolOf(String(v.cur ?? ''), lang) : i.unit} max={i.curUnit ? amountMax(String(v.cur ?? ''), i.max ?? 1e12) : i.max} decimals={i.decimals} lang={lang} />)}
