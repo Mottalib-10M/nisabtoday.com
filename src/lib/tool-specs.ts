@@ -28,7 +28,7 @@ const convIn = (lang: Lang, a: V): Input => ({ id: 'conv', kind: 'select', adv: 
   { value: 'g85', label: T(lang)(`${P.nisab.conventions.g85.gold} g gold · ${P.nisab.conventions.g85.silver} g silver`, `${P.nisab.conventions.g85.gold} غرام ذهب · ${P.nisab.conventions.g85.silver} غرام فضة`) },
   { value: 'pk', label: T(lang)(`${P.nisab.conventions.pk.gold} g gold · ${P.nisab.conventions.pk.silver} g silver (Pakistan, 1980 Ordinance)`, `${P.nisab.conventions.pk.gold} غرام ذهب · ${P.nisab.conventions.pk.silver} غرام فضة (باكستان، مرسوم 1980)`) },
 ] });
-const yearIn = (lang: Lang, a: V): Input => ({ id: 'year', kind: 'choice', adv: true, label: T(lang)('Your zakat year', 'سنة الزكاة'), def: S(a.year ?? 'lunar'), options: [{ value: 'lunar', label: T(lang)('Lunar 2.5 %', 'هجرية 2.5 %') }, { value: 'solar', label: T(lang)(`Solar ${pct(P.rate.solar, 3)}`, `ميلادية ${pct(P.rate.solar, 3, 'ar')}`) }] });
+const yearIn = (lang: Lang, a: V): Input => ({ id: 'year', kind: 'choice', adv: true, label: T(lang)('Your zakat year', 'سنة الزكاة'), def: S(a.year ?? 'lunar'), options: [{ value: 'lunar', label: T(lang)('Lunar 2.5%', 'هجرية 2.5 %') }, { value: 'solar', label: T(lang)(`Solar ${pct(P.rate.solar, 3)}`, `ميلادية ${pct(P.rate.solar, 3, 'ar')}`) }] });
 const amountIn = (id: string, label: string, def: number, extra: Partial<Input> = {}): Input => ({ id, label, def, curUnit: true, max: 1e12, ...extra } as Input);
 const caratIn = (lang: Lang, id: string, def: string, adv = false): Input => ({ id, kind: 'select', adv, label: T(lang)('Carat', 'العيار'), def, options: ['24', '22', '21', '18', '14'].map((k) => ({ value: k, label: T(lang)(`${k} carat`, `عيار ${k}`) })) });
 const priceDayNote = (lang: Lang) => T(lang)(`Gold and silver spot prices of ${day(PRICE_DAY, 'en')} (gold-api.com), exchange rates of the ECB or ExchangeRate-API.`, `أسعار الذهب والفضة الفورية بتاريخ ${day(PRICE_DAY, 'ar')} (gold-api.com)، وأسعار الصرف من البنك المركزي الأوروبي أو ExchangeRate-API.`);
@@ -281,7 +281,7 @@ const rateTool: Maker = (lang, a) => {
     run: (v) => {
       const cur = S(v.cur), amt = Math.max(0, N(v.amt));
       return {
-        label: t('2.5 % of your wealth (lunar year)', '2.5 % من مالك (سنة هجرية)'), value: money(amt * P.rate.lunar, cur, lang),
+        label: t('2.5% of your wealth (lunar year)', '2.5 % من مالك (سنة هجرية)'), value: money(amt * P.rate.lunar, cur, lang),
         rows: [[t(`Solar year, ${pct(P.rate.solar, 3)}`, `سنة ميلادية ${pct(P.rate.solar, 3, 'ar')}`), money(amt * P.rate.solar, cur, lang)], [t('One fortieth (÷ 40)', 'ربع العشر (÷ 40)'), money(amt / 40, cur, lang)], [t('Difference solar − lunar', 'الفرق بين الميلادية والهجرية'), money(amt * (P.rate.solar - P.rate.lunar), cur, lang)]],
       };
     },

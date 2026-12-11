@@ -44,7 +44,7 @@ ${h.table(['Country', 'Body', 'Per day', 'Basis'], rows, 'Fidya per day of fasti
 ${h.mini('fidya', { t: 'Fidya for missed fasts', p: ['days', 'body', 'per'], d: { days: 30, body: 'uae' } })}
 
 <h2>Fasts made up late</h2>
-<p>A different case: you missed days for a temporary reason, could have made them up during the year, and let the next Ramadan arrive. The Shafi‘i school adds a fidya of one mudd for each day and for each year of delay, on top of the make-up. The ${h.src('ppz-fidyah', 'Federal Territories zakat centre')} in Malaysia applies it: 7 days delayed for 3 years at RM4.00 makes 7 × RM4.00 × 3. The Hanafi school asks only for the make-up. MUIS in Singapore announced in 2026 that it no longer requires the compounded fidyah by default, while leaving voluntary payment open.</p>
+<p>A different case: you missed days for a temporary reason, could have made them up during the year, and let the next Ramadan arrive. The Shafi‘i school adds a fidya of one mudd for each day and for each year of delay, on top of the make-up. The ${h.src('ppz-fidyah', 'Federal Territories zakat centre')} in Malaysia applies it: 7 days delayed for 3 years at RM 4.00 makes 7 × RM 4.00 × 3. The Hanafi school asks only for the make-up. MUIS in Singapore announced in 2026 that it no longer requires the compounded fidyah by default, while leaving voluntary payment open.</p>
 ${h.mini('fidya', { t: 'Fidya at your local meal price', p: ['days', 'per'], d: { days: 12, body: 'own', per: 9 } })}
 
 <h2>Fidya on behalf of someone who has died</h2>

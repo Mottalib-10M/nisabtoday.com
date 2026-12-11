@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history: scripts/date-maj.mjs dates the site from git (MASTERFACTORY IV.8.2)
       - name: Setup Node
         uses: actions/setup-node@v4
         with:

@@ -110,7 +110,7 @@
    "cur": "MYR",
    "fitr": 8,
    "basis": {
-    "en": "Lowest of three rates by rice eaten: RM8, RM15, RM25",
+    "en": "Lowest of three rates by rice eaten: RM 8, RM 15, RM 25",
     "ar": "أدنى ثلاث فئات بحسب الأرز المستهلك: 8 و15 و25 رينغيت"
    },
    "date": "2026-02-12",
@@ -134,7 +134,7 @@
    "cur": "MYR",
    "fitr": 8,
    "basis": {
-    "en": "One Baghdad gantang, 2.6 kg of rice. RM8, RM16 or RM25 by rice eaten",
+    "en": "One Baghdad gantang, 2.6 kg of rice. RM 8, RM 16 or RM 25 by rice eaten",
     "ar": "جانتانغ بغدادي واحد، 2.6 كغ من الأرز. 8 أو 16 أو 25 رينغيت بحسب الأرز"
    },
    "date": "2026-02-13",
@@ -158,7 +158,7 @@
    "cur": "MYR",
    "fitr": 8,
    "basis": {
-    "en": "2.6 kg of rice. RM8, RM10 or RM20 by rice eaten",
+    "en": "2.6 kg of rice. RM 8, RM 10 or RM 20 by rice eaten",
     "ar": "2.6 كغ من الأرز. 8 أو 10 أو 20 رينغيت بحسب الأرز"
    },
    "date": "2026-02-05",
@@ -182,7 +182,7 @@
    "cur": "MYR",
    "fitr": 10,
    "basis": {
-    "en": "RM10, RM15 or RM25 by rice eaten",
+    "en": "RM 10, RM 15 or RM 25 by rice eaten",
     "ar": "10 أو 15 أو 25 رينغيت بحسب الأرز"
    },
    "date": "2026-02-03",
@@ -206,7 +206,7 @@
    "cur": "MYR",
    "fitr": 10,
    "basis": {
-    "en": "RM10, RM16 or RM25 by rice eaten",
+    "en": "RM 10, RM 16 or RM 25 by rice eaten",
     "ar": "10 أو 16 أو 25 رينغيت بحسب الأرز"
    },
    "date": "2026-02-03",
@@ -230,7 +230,7 @@
    "cur": "MYR",
    "fitr": 10,
    "basis": {
-    "en": "RM10; RM22 encouraged for those eating dearer rice",
+    "en": "RM 10; RM 22 encouraged for those eating dearer rice",
     "ar": "10 رينغيت؛ ويُستحب 22 لمن يأكل أرزًا أغلى"
    },
    "date": "2026-02-16",

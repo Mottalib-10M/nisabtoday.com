@@ -3,7 +3,7 @@
  * fitr amounts. The text is written so that it stays true whatever the price of gold does.
  */
 import type { Helpers, FAQ } from '../lib/page-types';
-import type { Lang } from '../lib/format';
+import { formatMoney, type Lang } from '../lib/format';
 
 export interface HomeText {
   title: string; description: string; h1: string; intro: string; trust: string; resume: string;
@@ -16,7 +16,7 @@ export interface HomeText {
 }
 
 const BOARD = ['USD', 'GBP', 'EUR', 'CAD', 'AUD', 'PKR', 'INR', 'BDT', 'MYR', 'IDR', 'SAR', 'AED', 'QAR', 'KWD', 'EGP', 'MAD', 'TRY', 'NGN', 'ZAR', 'SGD'];
-export const boardRows = (h: Helpers) => BOARD.filter((c) => h.MARKET.fx[c]).map((c) => [`${c} · ${h.cur(c)}`, h.money(h.nisab('silver', c), c), h.money(h.nisab('gold', c), c), h.money2(Math.round(h.gram('gold', c) * 100) / 100, c)]);
+export const boardRows = (h: Helpers) => BOARD.filter((c) => h.MARKET.fx[c]).map((c) => [`${c} · ${h.cur(c)}`, h.money(h.nisab('silver', c), c), h.money(h.nisab('gold', c), c), formatMoney(h.gram('gold', c), 2, c, h.lang)]); // always two decimals so the column lines up (£93.00)
 
 const sources = ['quran-9-60', 'bukhari-1447', 'jordan-nisab', 'egypt-nisab', 'ppz-nisab', 'pk-ordinance', 'iifa-shares', 'iifa-pension', 'egypt-jewel', 'zatca-reg', 'gold-api', 'ecb', 'erapi'];
 
@@ -45,7 +45,9 @@ const en: HomeText = {
     const s = h.nisab('silver', 'USD'), g = h.nisab('gold', 'USD');
     const r = h.ratio();
     const z = h.zakat({ cur: 'USD', cash: 12000, basis: 'silver' });
-    const zg = h.zakat({ cur: 'USD', cash: 12000, basis: 'gold' });
+    // Between the two thresholds whatever the price: half the gold nisab, rounded to the thousand.
+    const mid = Math.round(g / 2000) * 1000;
+    const zm = h.zakat({ cur: 'USD', cash: mid, basis: 'silver' }), zg = h.zakat({ cur: 'USD', cash: mid, basis: 'gold' });
     const jw = h.zakat({ cur: 'GBP', cash: 9000, jewelG: 60, jewelK: 22, jewelRule: 'include', basis: 'silver' });
     const jx = h.zakat({ cur: 'GBP', cash: 9000, jewelG: 60, jewelK: 22, jewelRule: 'exclude', basis: 'silver' });
     const hw = h.hawl(h.PRICE_DAY);
@@ -58,7 +60,7 @@ const en: HomeText = {
 
 <h2>Gold or silver: the choice that changes the result</h2>
 <p>The nisab comes from the hadith reported by al-Bukhari: no zakat is due on less than five awaq of silver (${h.src('bukhari-1447', 'Sahih al-Bukhari 1447')}), that is two hundred dirhams; for gold the threshold is twenty dinars. Converted to grams, the figures most bodies use are ${h.nisabGrams('gold')} g of gold, twenty dinars of 4.25 g as the ${h.src('jordan-nisab', 'Jordanian Iftaa Department')} explains, and ${h.nisabGrams('silver')} g of silver, used by the ${h.src('ppz-silver', 'Federal Territories zakat centre in Malaysia')}. Pakistan’s ${h.src('pk-ordinance', 'Zakat and Ushr Ordinance of 1980')} writes ${h.dec(h.nisabGrams('silver', 'pk'))} g of silver and ${h.dec(h.nisabGrams('gold', 'pk'))} g of gold; the calculator offers these weights too.</p>
-<p>In the Prophet’s time the two thresholds were worth about the same. Today they are far apart: at the prices of ${h.priceDay}, the gold nisab is ${h.money(g, 'USD')} and the silver nisab ${h.money(s, 'USD')}, so gold is ${h.dec(r, 1)} times higher. With ${h.money(12000, 'USD')} in savings you owe ${h.money(z.zakat, 'USD')} on the silver measure and ${zg.zakat > 0 ? h.money(zg.zakat, 'USD') : 'nothing'} on the gold one. Many scholars recommend the silver nisab for cash because it lets more wealth reach the poor; the zakat centre of Kuala Lumpur, Kuwait Zakat House and Egypt’s Dar al-Ifta use gold for savings. Choose the measure followed where you live, or ask a scholar you trust.</p>
+<p>In the Prophet’s time the two thresholds were worth about the same. Today they are far apart: at the prices of ${h.priceDay}, the gold nisab is ${h.money(g, 'USD')} and the silver nisab ${h.money(s, 'USD')}, so gold is ${h.dec(r, 1)} times higher. With ${h.money(mid, 'USD')} in savings you owe ${h.money(zm.zakat, 'USD')} on the silver measure and ${zg.zakat > 0 ? h.money(zg.zakat, 'USD') : 'nothing'} on the gold one. Many scholars recommend the silver nisab for cash because it lets more wealth reach the poor; the zakat centre of Kuala Lumpur, Kuwait Zakat House and Egypt’s Dar al-Ifta use gold for savings. Choose the measure followed where you live, or ask a scholar you trust.</p>
 <p>Gold bodies also differ on the carat. Kuwait Zakat House values ${h.nisabGrams('gold')} g of 24 carat gold, Dar al-Ifta of Egypt ${h.src('egypt-nisab', '85 g of 21 carat')}, and Indonesia’s BAZNAS 85 g of 14 carat for income zakat. The calculator uses pure gold, the reading of the Shafi‘i and Hanbali schools that Dar al-Ifta reports, and lets you enter jewellery in its own carat.</p>
 
 <h2>Where scholars differ, you see both results</h2>
@@ -112,7 +114,8 @@ const ar: HomeText = {
     const s = h.nisab('silver', 'SAR'), g = h.nisab('gold', 'SAR');
     const r = h.ratio();
     const z = h.zakat({ cur: 'SAR', cash: 45000, basis: 'silver' });
-    const zg = h.zakat({ cur: 'SAR', cash: 45000, basis: 'gold' });
+    const mid = Math.round(g / 2000) * 1000;
+    const zm = h.zakat({ cur: 'SAR', cash: mid, basis: 'silver' }), zg = h.zakat({ cur: 'SAR', cash: mid, basis: 'gold' });
     const jw = h.zakat({ cur: 'SAR', cash: 30000, jewelG: 60, jewelK: 21, jewelRule: 'include', basis: 'silver' });
     const jx = h.zakat({ cur: 'SAR', cash: 30000, jewelG: 60, jewelK: 21, jewelRule: 'exclude', basis: 'silver' });
     const hw = h.hawl(h.PRICE_DAY);
@@ -125,7 +128,7 @@ const ar: HomeText = {
 
 <h2>الذهب أم الفضة: اختيار يغيّر النتيجة</h2>
 <p>أصل النصاب حديث البخاري: ليس فيما دون خمس أواق صدقة (${h.src('bukhari-1447', 'صحيح البخاري 1447')})، والأواقي الخمس مئتا درهم من الفضة، ونصاب الذهب عشرون دينارًا. وبالغرامات تعتمد أكثر الهيئات ${h.nisabGrams('gold')} غرامًا من الذهب، أي عشرين دينارًا وزن كل منها 4.25 غرام كما تشرح ${h.src('jordan-nisab', 'دائرة الإفتاء الأردنية')}، و${h.nisabGrams('silver')} غرامًا من الفضة كما يعتمد ${h.src('ppz-silver', 'مركز الزكاة في الأقاليم الاتحادية بماليزيا')}. أما ${h.src('pk-ordinance', 'مرسوم الزكاة والعشر الباكستاني لسنة 1980')} فينص على ${h.dec(h.nisabGrams('silver', 'pk'), 2)} غرامًا من الفضة و${h.dec(h.nisabGrams('gold', 'pk'), 2)} غرامًا من الذهب، والحاسبة تتيح هذه الأوزان أيضًا.</p>
-<p>كان النصابان متقاربين في عهد النبي صلى الله عليه وسلم، أما اليوم فبينهما فرق كبير: بأسعار ${h.priceDay} يبلغ نصاب الذهب ${h.money(g, 'SAR')} ونصاب الفضة ${h.money(s, 'SAR')}، فالذهب أعلى بـ${h.dec(r, 1)} مرة. فمن ادخر ${h.money(45000, 'SAR')} يخرج ${h.money(z.zakat, 'SAR')} بنصاب الفضة، و${zg.zakat > 0 ? h.money(zg.zakat, 'SAR') : 'لا شيء'} بنصاب الذهب. ويوصي كثير من العلماء بنصاب الفضة في النقود لأنه أنفع للفقراء، بينما يعتمد مركز الزكاة في كوالالمبور وبيت الزكاة الكويتي ودار الإفتاء المصرية الذهب في المدخرات. فاختر ما يُعمل به في بلدك، أو اسأل عالمًا تثق به.</p>
+<p>كان النصابان متقاربين في عهد النبي صلى الله عليه وسلم، أما اليوم فبينهما فرق كبير: بأسعار ${h.priceDay} يبلغ نصاب الذهب ${h.money(g, 'SAR')} ونصاب الفضة ${h.money(s, 'SAR')}، فالذهب أعلى بـ${h.dec(r, 1)} مرة. فمن ادخر ${h.money(mid, 'SAR')} يخرج ${h.money(zm.zakat, 'SAR')} بنصاب الفضة، و${zg.zakat > 0 ? h.money(zg.zakat, 'SAR') : 'لا شيء'} بنصاب الذهب. ويوصي كثير من العلماء بنصاب الفضة في النقود لأنه أنفع للفقراء، بينما يعتمد مركز الزكاة في كوالالمبور وبيت الزكاة الكويتي ودار الإفتاء المصرية الذهب في المدخرات. فاختر ما يُعمل به في بلدك، أو اسأل عالمًا تثق به.</p>
 <p>وتختلف الهيئات أيضًا في العيار: يقدّر بيت الزكاة الكويتي ${h.nisabGrams('gold')} غرامًا من الذهب عيار 24، ودار الإفتاء المصرية ${h.src('egypt-nisab', '85 غرامًا من عيار 21')}، والهيئة الوطنية للزكاة في إندونيسيا 85 غرامًا من عيار 14 في زكاة الدخل. وتعتمد الحاسبة الذهب الخالص، وهو قول الشافعية والحنابلة الذي تنقله دار الإفتاء، وتتيح لك إدخال الحلي بعياره.</p>
 
 <h2>حيث اختلف العلماء ترى النتيجتين</h2>

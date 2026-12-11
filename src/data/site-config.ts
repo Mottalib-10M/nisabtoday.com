@@ -8,7 +8,10 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-21';
+/** Date du dernier changement, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Première publication : ne bouge plus. */
+export const DATE_PUBLISHED = '2026-10-21';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of zakat, nisab and Islamic inheritance calculators", "ar": "ناشر مستقل لحاسبات الزكاة والنصاب والمواريث"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners is an independent publisher based in France. On this site it turns the rules of zakat, zakat al-fitr, fidya, kaffarah and Islamic inheritance, as published by fiqh councils and official zakat bodies, into calculators that run in your browser. It is not a religious authority and collects no money.", "ar": "Radif Partners ناشر مستقل مقره فرنسا. يحوّل في هذا الموقع أحكام الزكاة وزكاة الفطر والفدية والكفارة والمواريث، كما تنشرها المجامع الفقهية وهيئات الزكاة الرسمية، إلى حاسبات تعمل في متصفحك. ليس جهة دينية ولا يجمع أي مال."};
